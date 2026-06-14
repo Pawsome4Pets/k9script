@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.3/jquery-ui.js"></script>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.3/themes/base/jquery-ui.css">
+    <link rel="stylesheet" type="text/css"href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css"/>
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css"/>
+    <link href="https://fonts.cdnfonts.com/css/inter" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <title>EVO-K9-V3</title>
+</head>
+
+
+<!-- Customize Color Variable -->
+<style>
+  :root {
+    --bg-1: #141417;
+    --bg-2: #18181B;
+    --bg-3: #222225;
+    --bg-4: #303036;
+    --bg-5: #1C1C1F;
+    --text-1: #4B4B4E;
+    --text-2: #595959;
+    --text-3: #909090;
+    --text-4: #D6D6DB;
+    --text-5: #ffffff;
+    --active-1: #00F598;
+    --active-2: #00f5984d;
+    --active-3: #00f5979f;
+    --active-4: #00f5971a;
+    --food-color: #F59E0B;
+    --water-color: #3B82F6;
+}
+</style>
+
+<!-- END Color Variable -->
+
+<body>
+    <div class="container">
+        <div class="dogselector">
+            <div class="dogselectorline">     
+            </div>
+        </div>
+
+        <div class="dogshop">
+        <div class="mainshopmenu">
+            <div class="shopheader">
+            <div class="left-header">
+                <p data-lang="appearance_header">Los Santos K9 Unit</p>
+                <p class="green"><em data-lang="appearance_header">Create Your Dog</em></p>
+            </div>
+            <div class="right-header">
+                <p class="button">esc</p>
+                <p data-lang="closetag">To Close</p>
+            </div>
+            </div>
+        
+            <div class="shopcategories">
+
+            <div class="shopcatleft">
+                <div class="catbreed catitem" data-cat="breed"  data-lang="appearance_breed">Breed Type</div>
+                <div class="cathat catitem" data-cat="mask"><img src="assets/icons/hat.svg" alt="" class="cat-bg"> <p data-lang="appearance_hat">Hats</p></div>
+                <div class="catcollar catitem" data-cat="neck"><img src="assets/icons/collar.svg" alt="" class="cat-bg"><p data-lang="appearance_collar">Collar</p></div>
+            </div>
+            <div class="shopcatright">
+                <div class="catvest catitem" data-cat="jbib"><img src="assets/icons/vest.svg" alt="" class="cat-bg"><p data-lang="appearance_vest">Vest</p></div>
+                <div class="catdecals catitem" data-cat="accessories"><img src="assets/icons/decals.svg" alt="" class="cat-bg"><p data-lang="appearance_decal">Decals</p></div>
+                <div class="catglass catitem" data-cat="arms"><img src="assets/icons/glass.svg" alt="" class="cat-bg"><p data-lang="appearance_glass">Glasses</p></div>
+            </div>
+
+            </div>
+
+        
+            <div class="input-name">
+            <i class="ph ph-dog"></i>
+            <input type="text" name="dogname" id="" class="gentitle" data-lang-placeholder="appearance_dognameinput" placeholder="Type your dog's name">
+            </div>
+        
+            <div class="shopspawn" data-lang="appearance_saveoutfit">
+            <i class="ph ph-check"></i>Save Outfit
+            </div>
+        </div>
+        
+        <div class="subshopmenu">
+            <div class="shopheader">
+            <div class="left-header">
+                <p data-lang="header">Los Santos K9 Unit</p>
+                <p class="green"><em data-lang="appearance_header">Create Your Dog</em></p>
+            </div>
+            <div class="right-header">
+                <p class="button">esc</p>
+                <p data-lang="closetag">To Close</p>
+            </div>
+            </div>
+        
+            <div class="subback" data-lang="back">
+            <i class="ph ph-arrow-arc-left"></i>Back
+            </div>
+        
+            <div class="subshopitems"></div>
+        
+            <div class="shopdet">
+            <div class="subback submit-clothe" data-lang="submit">
+                <i class="ph ph-check"></i>Submit
+            </div>
+        
+            <div class="clothetexture">
+                <i class="minust ph ph-minus icon"></i>
+                <input type="number" name="texture" id="2" maxlength="2" value="0">
+                <i class="plust ph ph-plus icon"></i>
+            </div>
+            </div>
+        </div>
+        </div>        
+
+        <div class="dogstore">
+            <div class="mainstoremenu">
+              <header>
+                <div class="header-content">
+                  <div class="title-container">
+                    <h1 class="title" data-lang="header">Los Santos K9 Unit</h1>
+                    <h2 class="subtitle" data-lang="shop_header">Shop And Facilities</h2>
+                  </div>
+                  <div class="close-button">
+                    <div class="key-button">ESC</div>
+                    <span class="close-text" data-lang="closetag">To Close</span>
+                  </div>
+                </div>
+              </header>
+          
+              <main>
+                <div class="shop-container">
+                  <div class="products-grid">
+                    <!-- Product items will go here -->
+                  </div>
+          
+                  <div class="cart-container">
+                    <h2 class="cart-title" data-lang="shop_carttitle">Shopping Cart</h2>
+          
+                    <div class="cart-items" id="cart-items"></div>
+          
+                    <div class="cart-summary">
+                      <div class="total-container">
+                        <span class="total-label" data-lang="shop_total">Total Price:</span>
+                        <span class="total-price">0$</span>
+                      </div>
+          
+                      <div class="payment-label" data-lang="shop_payment">Payment:</div>
+          
+                      <div class="payment-options">
+                        <button class="payment-btn bank-btn" data-lang="shop_payviabank">
+                          <i class="ph ph-cardholder"></i> Pay With Bank
+                        </button>
+          
+                        <button class="payment-btn cash-btn" data-lang="shop_payviacash">
+                          <i class="ph ph-money-wavy"></i> Pay With Cash
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </main>
+            </div>
+        </div>        
+
+        <div class="radialmenu">
+            <div id="radial-menu" class="radial-menu">
+              <div class="menu-center">
+                <div class="close-button">
+                  <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g clip-path="url(#clip0_close)">
+                        <path d="M17.1875 4.8125L4.8125 17.1875" stroke="#909090" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M17.1875 17.1875L4.8125 4.8125" stroke="#909090" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </g>
+                    <defs>
+                        <clipPath id="clip0_close">
+                            <rect width="22" height="22" fill="white"/>
+                        </clipPath>
+                    </defs>
+                </svg>
+                </div>
+                <div class="glow-effect"></div>
+              </div>
+          
+              <div class="menu-item" data-menu="vehicle">
+                <div class="item-content">
+                  <i class="ph ph-car"></i>
+                  <span data-lang="radial_vehicle">Vehicle</span>
+                </div>
+              </div>
+          
+              <div class="menu-item" data-menu="search">
+                <div class="item-content">
+                  <i class="ph ph-magnifying-glass"></i>
+                  <span data-lang="radial_search">Search</span>
+                </div>
+              </div>
+          
+              <div class="menu-item" data-menu="move">
+                <div class="item-content">
+                  <i class="ph ph-person-simple-run"></i>
+                  <span data-lang="radial_move">Move</span>
+                </div>
+              </div>
+          
+              <div class="menu-item" data-menu="person">
+                <div class="item-content">
+                  <i class="ph ph-person-simple-run"></i>
+                  <span data-lang="radial_person">Person</span>
+                </div>
+              </div>
+            </div>
+          
+            <!-- Vehicle Submenu -->
+            <div id="vehicle-submenu" class="submenu">
+              <div class="submenu-item" data-action="passenger">
+                <div class="item-content">
+                  <i class="ph ph-caret-line-down"></i>
+                  <span data-lang="vehicle_passenger">Passenger</span>
+                </div>
+              </div>
+              <div class="submenu-item" data-action="rback">
+                <div class="item-content">
+                  <i class="ph ph-caret-line-right"></i>
+                  <span data-lang="vehicle_rback">R Back</span>
+                </div>
+              </div>
+              <div class="submenu-item" data-action="lback">
+                <div class="item-content">
+                  <i class="ph ph-caret-line-left"></i>
+                  <span data-lang="vehicle_lback">L Back</span>
+                </div>
+              </div>
+              <div class="submenu-item" data-action="trunk">
+                <div class="item-content">
+                  <i class="ph ph-caret-line-up"></i>
+                  <span data-lang="vehicle_trunk">Trunk</span>
+                </div>
+              </div>
+              <div class="submenu-back">
+                <span data-lang="back">Back</span>
+              </div>
+            </div>
+          
+            <!-- Person Submenu -->
+            <div id="person-submenu" class="submenu">
+              <div class="submenu-item" data-action="attack">
+                <div class="item-content">
+                  <i class="ph ph-sword"></i>
+                  <span data-lang="person_attack">Attack</span>
+                </div>
+              </div>
+              <div class="submenu-item" data-action="tackle">
+                <div class="item-content">
+                  <i class="ph ph-footprints"></i>
+                  <span data-lang="person_tackle">Tackle</span>
+                </div>
+              </div>
+              <div class="submenu-item" data-action="search">
+                <div class="item-content">
+                  <i class="ph ph-magnifying-glass"></i>
+                  <span data-lang="person_search">Search</span>
+                </div>
+              </div>
+              <div class="submenu-item" data-action="attention">
+                <div class="item-content">
+                  <i class="ph ph-shield-warning"></i>
+                  <span data-lang="person_attention">Attention</span>
+                </div>
+              </div>
+              <div class="submenu-back">
+                <span data-lang="back">Back</span>
+              </div>
+            </div>
+          
+            <!-- Search Submenu -->
+            <div id="search-submenu" class="submenu">
+              <div class="submenu-item" data-action="vehicle">
+                <div class="item-content">
+                  <i class="ph ph-car-profile"></i>
+                  <span data-lang="search_vehicle">Vehicle</span>
+                </div>
+              </div>
+              <div class="submenu-item" data-action="person">
+                <div class="item-content">
+                  <i class="ph ph-user"></i>
+                  <span data-lang="search_person">Person</span>
+                </div>
+              </div>
+              <div class="submenu-item" data-action="area">
+                <div class="item-content">
+                  <i class="ph ph-map-pin-area"></i>
+                  <span data-lang="search_area">Area</span>
+                </div>
+              </div>
+              <div class="submenu-back">
+                <span data-lang="back">Back</span>
+              </div>
+            </div>
+          
+            <!-- Move Submenu -->
+            <div id="move-submenu" class="submenu">
+              <div class="submenu-item" data-action="follow">
+                <div class="item-content">
+                  <i class="ph ph-person-simple-run"></i>
+                  <span data-lang="move_follow">Follow</span>
+                </div>
+              </div>
+              <div class="submenu-item" data-action="lead">
+                <div class="item-content">
+                  <i class="ph ph-lasso"></i>
+                  <span data-lang="move_lead">Lead</span>
+                </div>
+              </div>
+              <div class="submenu-item" data-action="bystep">
+                <div class="item-content">
+                  <i class="ph ph-ladder-simple"></i>
+                  <span data-lang="move_bystep">By Step</span>
+                </div>
+              </div>
+              <div class="submenu-item" data-action="gothere">
+                <div class="item-content">
+                  <i class="ph ph-map-pin-simple-area"></i>
+                  <span data-lang="move_gothere">Go There</span>
+                </div>
+              </div>
+              <div class="submenu-item" data-action="come">
+                <div class="item-content">
+                  <i class="ph ph-flow-arrow"></i>
+                  <span data-lang="move_come">Come</span>
+                </div>
+              </div>
+              <div class="submenu-back">
+                <span data-lang="back">Back</span>
+              </div>
+            </div>
+        </div>
+    
+        <div class="trainmenu">
+            <div class="k9tarin-k9-unit">
+              <div class="shopheader">
+                <div class="left-header">
+                  <p data-lang="header">Los Santos K9 Unit</p>
+                  <p class="green" style="font-weight: bold;">
+                    <em data-lang="train_title">Training Police K9 Area</em>
+                  </p>
+                </div>
+                <div class="right-header">
+                  <p class="button">esc</p>
+                  <p data-lang="closetag">To Close</p>
+                </div>
+              </div>
+          
+              <p class="k9tarin-intro" data-lang="train_intro">
+                Train your K9 to be stronger, faster, and more reliable in both defense and attack. Enhance your unit with elite dogs skilled in patrol, takedown, and protection tactics.
+              </p>
+          
+              <div class="k9tarin-practice-list">
+                <div class="k9tarin-practice-item k9tarin-item-attacking" data-practice="attacking">
+                  <h2 data-lang="train_attacking_title">Attacking Practice</h2>
+                  <p data-lang="train_attacking_desc">Sharpen your dog’s bite and takedown techniques under simulated threat scenarios.</p>
+                </div>
+          
+                <div class="k9tarin-practice-item k9tarin-item-stamina" data-practice="stamina">
+                  <h2 data-lang="train_stamina_title">Stamina Practice</h2>
+                  <p data-lang="train_stamina_desc">Build endurance with obstacle courses and long‐distance runs.</p>
+                </div>
+          
+                <div class="k9tarin-practice-item k9tarin-item-smelling" data-practice="smelling">
+                  <h2 data-lang="train_smelling_title">Smelling Practice</h2>
+                  <p data-lang="train_smelling_desc">Train scent detection for narcotics and tracking missing persons.</p>
+                </div>
+          
+                <div class="k9tarin-practice-item k9tarin-item-defence" data-practice="defence">
+                  <h2 data-lang="train_defence_title">Defence Practice</h2>
+                  <p data-lang="train_defence_desc">Strengthen defensive maneuvers and handler protection drills.</p>
+                </div>
+              </div>
+          
+              <div class="train-start" data-lang="train_start_btn">
+                <i class="ph ph-flag"></i>Start
+              </div>
+            </div>
+        </div>
+
+        <div class="animationmenu">
+            <div class="main-animationmenu">
+                <div class="shopheader">
+                    <div class="left-header"><p data-lang="header">Los Santos K9 Unit</p><p class="green" style="font-weight: bold;"><em data-lang="anim_title">Animation Menu</em></p></div>
+                    <div class="right-header"><p class="button">esc</p><p data-lang="closetag">To Close</p></div>
+                </div>
+                <p class="k9tarin-intro" data-lang="anim_intro">
+                    Control your K9 partner with  actions.Choose search, call, order, or alert to roleplay real police dog behavior.
+                </p>
+            
+                <div class="k9tarin-practice-list" >
+                  <div class="k9tarin-practice-item animation-item" data-category="search">
+                    <div><i class="ph ph-magnifying-glass"></i><h2 data-lang="anim_search_title">Search Animation </h2></div>
+                    <p data-lang="anim_search_desc">The K9 starts sniffing the area or a person, perfect for checking cars, bags, or suspects.</p>
+                    <i class="ph-fill ph-magnifying-glass bg-icon"></i>
+                  </div>
+                  <div class="k9tarin-practice-item animation-item" data-category="order">
+                    <div><i class="ph ph-check-fat"></i> <h2 data-lang="anim_order_title"> Order Animation</h2></div>
+                    <p data-lang="anim_order_desc">The K9 gets commands from the handler and waits for the next move — stay, sit, or follow orders.</p>
+                    <i class="ph-fill ph-check-fat bg-icon"></i>
+                  </div>
+                  <div class="k9tarin-practice-item animation-item" data-category="call">
+                    <div><i class="ph ph-bone"></i><h2 data-lang="anim_call_title"> Call Animation</h2></div>
+                    <p data-lang="anim_call_desc">The handler calls the K9 back. The dog runs quickly to return to the officer's side.</p>
+                    <i class="ph-fill ph-bone bg-icon"></i>
+                  </div>
+                  <div class="k9tarin-practice-item  animation-item" data-category="alert">
+                    <div><i class="ph ph-warning"></i><h2 data-lang="anim_alert_title"> Alert Animation</h2></div>
+                    <p data-lang="anim_alert_desc">The K9 gets into a warning stance — growling or barking to alert the officer of danger or drugs.</p>
+                    <i class="ph-fill ph-warning bg-icon"></i>
+                  </div>
+                </div>
+            </div>
+            <div class="sub-animationmenu">
+                <div class="shopheader">
+                    <div class="left-header"><p data-lang="header">Los Santos K9 Unit</p><p class="green" style="font-weight: bold;"><em data-lang="anim_title">Animation Menu</em></p></div>
+                    <div class="right-header"><p class="button">esc</p><p data-lang="closetag">To Close</p></div>
+                </div>
+                <p class="k9tarin-intro" data-lang="anim_intro">
+                    Control your K9 partner with  actions.Choose search, call, order, or alert to roleplay real police dog behavior.
+                </p>
+                <button class="back-btn animation-back"><i class="ph ph-arrow-arc-left"></i> <p data-lang="back"> Back</p></button>
+                <div class="k9tarin-practice-list">
+                  <div class="k9tarin-practice-item animation-subitem">
+                    <h2><p class="number"><i>1</i></p> Slow Clap</h2>
+                  </div>
+                  <div class="k9tarin-practice-item animation-subitem">
+                    <h2><p class="number"><i>2</i></p> hailing whistle waive</h2>
+                  </div>
+                  <div class="k9tarin-practice-item animation-subitem">
+                    <h2><p class="number"><i>3</i></p> call chop_r</h2>
+                  </div>
+                  <div class="k9tarin-practice-item  animation-subitem">
+                    <h2><p class="number"><i>4</i></p> gesture point</h2>
+                  </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="doghud">
+            <div class="hud-menu">
+            <!-- Health -->
+            <div class="health">
+                <i class="ph ph-heart"></i>
+                <div class="health-right">
+                <div class="label huddoghealth" data-lang="hud_health_label">Heal – 85/100</div>
+                <div class="health-bar">
+                    <div class="bar healthbar"></div>
+                </div>
+                </div>
+            </div>
+        
+            <!-- Food & Water -->
+            <div class="stats">
+                <div class="stat food">
+                <i class="ph ph-hamburger"></i>
+                <div class="stat-right">
+                    <p class="label" data-lang="hud_food_label">Food</p>
+                    <div class="bar foodbar"></div>
+                </div>
+                </div>
+                <div class="stat water">
+                <i class="ph ph-drop"></i>
+                <div class="stat-right">
+                    <p class="label" data-lang="hud_water_label">Water</p>
+                    <div class="bar waterbar"></div>
+                </div>
+                </div>
+            </div>
+        
+            <!-- Profile -->
+            <div class="profile">
+                <img src="assets/dogs/Doberman.png" alt="Storm avatar" class="avatar dogimage" />
+                <div class="info">
+                <p class="name huddogname"></p>
+                <div class="actions"></div>
+                </div>
+            </div>
+            </div>
+        </div>
+        
+        <div class="dogactionmenu">
+            <div class="menu">
+              <div class="menu-content active" id="menu1">
+                <div class="profile">
+                    <img src="assets/dogs/Doberman.png" alt="Storm avatar" class="avatar dogimage" />
+              
+                    <div class="info">
+                      <p class="name huddogname"></p>
+                      <div class="actions">
+                      </div>
+                    </div>
+                  </div>
+                <!-- Move -->
+                <div class="row" data-menutype="move" data-type="options">
+                <div class="row-label"><i class="ph ph-person-simple-run"></i> <span data-lang="menu1_move">Move</span></div>
+                <div class="controls" id="move-actions" style="width: 9vh;" data-label='["Follow","Lead","By Step","Go There","Come","Jump"]' data-action='["follow","lead","bystep","gothere","come","jump"]'>
+                    <button class="prev-btn"><i class="ph ph-caret-left"></i></button>
+                    <span class="control-text" data-action="follow" data-lang="menu1_follow">Follow</span>
+                    <button class="next-btn"><i class="ph ph-caret-right"></i></button>
+                </div>
+                </div>
+                <!-- Vehicle -->
+                <div class="row" data-menutype="vehicle" data-type="options">
+                <div class="row-label"><i class="ph ph-car"></i> <span data-lang="menu1_vehicle">Vehicle</span></div>
+                <div class="controls" id="vehicle-actions" style="width: 11vh;" data-label='["Passenger","R Back","L Back", "Trunk"]' data-action='["passenger","rback","lback", "trunk"]'>
+                    <button class="prev-btn"><i class="ph ph-caret-left"></i></button>
+                    <span class="control-text" data-action="passenger" data-lang="menu1_passenger">Passenger</span>
+                    <button class="next-btn"><i class="ph ph-caret-right"></i></button>
+                </div>
+                </div>
+                <!-- Person -->
+                <div class="row" data-menutype="person"  data-type="options">
+                <div class="row-label"><i class="ph ph-person-simple-run"></i> <span data-lang="menu1_person">Person</span></div>
+                <div class="controls" id="person-actions"  style="width: 10vh;" data-label='["Attack","Tackle","Search","Attention"]' data-action='["attack","tackle","search","attention"]'>
+                    <button class="prev-btn"><i class="ph ph-caret-left"></i></button>
+                    <span class="control-text" data-action="attack" data-lang="menu1_attack">Attack</span>
+                    <button class="next-btn"><i class="ph ph-caret-right"></i></button>
+                </div>
+                </div>
+                <!-- Search (green) -->
+                <div class="row" data-menutype="search"  data-type="options">
+                <div class="row-label"><i class="ph ph-magnifying-glass"></i> <span data-lang="menu1_search">Search</span></div>
+                <div class="controls" id="search-actions" style="width: 9vh;" data-label='["Vehicle","Person","Area"]' data-action='["vehicle","person","area"]'>
+                    <button class="prev-btn"><i class="ph ph-caret-left"></i></button>
+                    <span class="control-text" data-lang="menu1_vehicle" data-action="vehicle">Vehicle</span>
+                    <button class="next-btn"><i class="ph ph-caret-right"></i></button>
+                </div>
+                </div>
+              </div>
+        
+              <!-- Menu State 2 -->
+              <div class="menu-content" id="menu2">
+                <div class="profile">
+                    <img src="assets/dogs/Doberman.png" alt="Storm avatar" class="avatar dogimage" />
+              
+                    <div class="info">
+                      <p class="name huddogname"></p>
+                      <div class="actions">
+                      </div>
+                    </div>
+                  </div>
+                <div class="row" data-menutype="leash"  data-type="check">
+                    <div class="row-label"><i class="ph ph-lasso"></i> <span data-lang="menu2_leash">Leash</span></div>
+                  <div class="flex-center"><p class="checkbox-label" data-de="De attach" data-normal="Attach">Attach</p><input type="checkbox"></div>
+                </div>
+                <div class="row" data-menutype="light"  data-type="check">
+                    <div class="row-label">
+                    <i class="ph ph-flashlight"></i> <span data-lang="menu2_light">Light</span></div>
+                  <div class="flex-center"><p class="checkbox-label" data-de="On" data-normal="Off">Off</p><input type="checkbox" ></div>
+                </div>
+                <div class="row" data-menutype="order" data-type="options">
+                    <div class="row-label"><i class="ph ph-person-simple-run"></i> <span data-lang="menu2_order"></span></div>
+                    <div class="controls" style="width: 11vh;" id="order-actions" data-label='["Sit","Bark","Lay Down"]' data-action='["sit","bark","laydown"]'>
+                        <button class="prev-btn"><i class="ph ph-caret-left"></i></button>
+                        <span class="control-text" data-action="sit" data-lang="menu2_sit">Sit</span>
+                        <button class="next-btn"><i class="ph ph-caret-right"></i></button>
+                    </div>
+                    </div>
+                <div class="row" data-menutype="aggressive" data-type="check">
+                    <div class="row-label"><i class="ph ph-sword"></i> <span  data-lang="menu2_aggressive">Aggressive</span></div>
+                    <div class="flex-center"><p class="checkbox-label" data-de="On"  data-normal="Off">Off</p><input type="checkbox"></div>
+                </div>
+              </div>
+        
+              <!-- Menu State 3 -->
+              <div class="menu-content" id="menu3">
+                <div class="profile">
+                    <img src="assets/dogs/Doberman.png" alt="Storm avatar" class="avatar dogimage" />
+              
+                    <div class="info">
+                      <p class="name huddogname"></p>
+                      <div class="actions">
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row" data-menutype="animations"  data-type="button">
+                    <div class="row-label"><i class="ph ph-play-pause"></i> <span data-lang="menu3_animations">Animations</span></div>
+                    <button data-lang="menu3_animations_btn">Setup</button>
+                  </div>
+                  <div class="row" data-menutype="hudposition"  data-type="button">
+                    <div class="row-label"><i class="ph ph-cards"></i> <span data-lang="menu3_hudposition">Hud Stats</span></div>
+                    <button data-lang="menu3_hudposition_btn">Manage</button>
+                  </div>
+                  <div class="row" data-menutype="ownership"  data-type="button">
+                    <div class="row-label"><i class="ph ph-crown"></i> <span data-lang="menu3_ownership">Owner Ship</span></div>
+                    <button data-lang="menu3_ownership_btn">Transfer</button>
+                  </div>
+                  <div class="row" data-menutype="reloaddog"  data-type="button">
+                    <div class="row-label"><i class="ph ph-spinner"></i> <span data-lang="menu3_reloaddog">Reload Dog</span></div>
+                    <button data-lang="menu3_reloaddog_btn">Reload</button>
+                  </div>
+              </div>
+        
+              <div class="menu-content" id="menu4">
+                 <div class="profile">
+                    <img src="assets/dogs/Doberman.png" alt="Storm avatar" class="avatar dogimage" />
+              
+                    <div class="info">
+                      <p class="name huddogname"></p>
+                      <div class="actions">
+                      </div>
+                    </div>
+                 </div>
+                 <div class="health">
+              <i class="ph ph-heart"></i>
+              <div class="health-right">
+                <div class="label huddoghealth">Heal – nill/100</div>
+                <div class="health-bar">
+                  <div class="bar healthbar">
+                      <div class="segment filled"></div> <div class="segment filled"></div> <div class="segment"></div> <div class="segment"></div> 
+                    </div>
+                </div>
+              </div>
+                 </div>
+                 <div class="stats">
+                <div class="stat food">
+                    <i class="ph ph-hamburger"></i>
+                    <div class="stat-right">
+                        <p class="label fooddetail" data-lang="hud_food_label">Food</p>
+                        <div class="bar foodbar">
+                        <div class="segment filled"></div> <div class="segment filled"></div> <div class="segment"></div> <div class="segment"></div> 
+                        </div>
+                    </div>
+                </div>
+                <div class="stat water">
+                    <i class="ph ph-drop"></i>
+                    <div class="stat-right">
+                        <p class="label waterdetail" data-lang="hud_water_label">water</p>
+                        <div class="bar waterbar">
+                        <div class="segment filled"></div> <div class="segment filled"></div> <div class="segment"></div> <div class="segment"></div> 
+                        </div>
+                    </div>
+                </div>
+                 </div>
+                 <div class="stat-grid-hud">
+                    <div class="stat-box">
+                        <i class="ph ph-sword icon-red"></i>
+                        <div class="stat-text">
+                            <div class="stat-label" data-lang="hud_stat_attack">Attack</div>
+                            <div class="stat-value attack-hud">91 <span>/100</span></div>
+                        </div>
+                    </div>
+                    <div class="stat-box">
+                        <i class="ph ph-shield-checkered icon-blue"></i>
+                        <div class="stat-text">
+                            <div class="stat-label" data-lang="hud_stat_defence">Defence</div>
+                            <div class="stat-value defence-hud">34 <span>/100</span></div>
+                        </div>
+                    </div>
+                    <div class="stat-box">
+                        <i class="ph ph-person-simple-run icon-green"></i>
+                        <div class="stat-text">
+                            <div class="stat-label" data-lang="hud_stat_stamina">Stamina</div>
+                            <div class="stat-value stamina-hud">85 <span>/100</span></div>
+                        </div>
+                    </div>
+                    <div class="stat-box">
+                        <i class="ph ph-waves icon-cyan"></i> 
+                        <div class="stat-text">
+                            <div class="stat-label" data-lang="hud_stat_smell">Smell</div>
+                            <div class="stat-value smell-hud">100 <span>/100</span></div>
+                        </div>
+                    </div>
+                 </div>
+              </div>
+            </div>
+        
+            <!-- SIDEBAR -->
+            <div class="sidebar">
+              <button data-target="menu1" class=""><i class="ph ph-dog"></i></button>
+              <button data-target="menu2"><i class="ph ph-person-simple-run"></i></button>
+              <button data-target="menu3"><i class="ph ph-gear"></i></button>
+              <button data-target="menu4"><i class="ph ph-info"></i></button>
+            </div>
+        </div>
+  
+        <div class="developermenu">
+    <div class="main-menu animate-slide-in">
+        <div class="shopheader">
+        <div class="left-header">
+            <p data-lang="header">Los Santos K9 Unit</p>
+            <p class="green"><em data-lang="dev_header_sub">Devlop K9 Options</em></p>
+        </div>
+        <div class="right-header">
+            <p class="button">esc</p>
+            <p data-lang="closetag">To Close</p>
+        </div>
+        </div>
+
+        <div class="houselist-menu">
+        <div class="tab-bar">
+            <button class="tab house-side active" data-lang="dev_tab_house">Dog House</button>
+            <button class="tab dogs-side" data-lang="dev_tab_manage">Manage Dog's</button>
+        </div>
+        <div class="box-c">
+            <div class="section-title" data-lang="dev_section_house_title">Dog House’s</div>
+            <button class="create-btn create-house" data-lang="dev_button_create_house">+ Create New</button>
+        </div>
+        <div class="card-list devhouse-list"></div>
+        </div>
+
+        <div class="housecreate-menu">
+        <button class="back-btn house-back">
+            <i class="ph ph-arrow-arc-left"></i>
+            <span data-lang="back">Back</span>
+        </button>
+
+        <div class="section">
+            <div class="box-c">
+            <h3 class="section-title" data-lang="dev_select_model_title">Select House Model</h3>
+            <p class="section-subtext" data-lang="dev_select_model_desc">Select Your House Model As You Want To Place In Location</p>
+            </div>
+
+            <div class="model-options">
+            <div class="model-card">
+                <img src="assets/icons/black-house.png" alt="Black House">
+                <span data-lang="dev_model_black" data-house="Black House">Black House</span>
+            </div>
+            <div class="model-card">
+                <img src="assets/icons/brown-house.png" alt="Wooden House">
+                <span data-lang="dev_model_wooden" data-house="Wooden House">Wooden House</span>
+            </div>
+            </div>
+
+            <div class="box-c">
+            <label class="label" data-lang="dev_label_house_name">House Name:</label>
+            <div class="input-box">
+                <i class="ph ph-house-line"></i>
+                <input type="text" class="gentitle house-name" placeholder="Type input placeholder" data-lang-placeholder="dev_placeholder_house_name" style="width: 100%;">
+            </div>
+            </div>
+
+            <div class="box-c">
+            <label class="label" data-lang="dev_label_min_grade">Minimum Grade Access:</label>
+            <div class="input-box">
+                <i class="ph ph-hash"></i>
+                <input type="text" class="gentitle min-grade" placeholder="Type Minimum Grade Number" data-lang-placeholder="dev_placeholder_min_grade" style="width: 100%;">
+            </div>
+            </div>
+
+            <div class="box-c">
+            <label class="label" data-lang="dev_label_department_access">Department Access</label>
+            <div class="access-grid jobs-grid"></div>
+            </div>
+        </div>
+
+        <button class="create-btn createhouse-btn" data-lang="dev_button_create_submit">Create ✓</button>
+        </div>
+
+        <div class="doglist-menu">
+        <div class="tab-bar">
+            <button class="tab house-side active" data-lang="dev_tab_house">Dog House</button>
+            <button class="tab dogs-side" data-lang="dev_tab_manage">Manage Dog's</button>
+        </div>
+        <div class="section dog-list"></div>
+        </div>
+
+        <div class="dogmanage-menu">
+        <button class="back-btn managedog-back">
+            <i class="ph ph-arrow-arc-left"></i>
+            <span data-lang="back">Back</span>
+        </button>
+        <div class="section"></div>
+        <button class="create-btn save-managedog" data-lang="dev_button_save_dog">
+            Save <i class="ph ph-check"></i>
+        </button>
+        </div>
+    </div>
+        </div>
+
+        <div class="input">
+        <div class="inputs-element">
+            <p class="input-title" data-lang="input_title">Input Title</p>
+            <p class="input-descreption" data-lang="input_description">Input Descreption</p>
+
+            <div class="inputs">
+            <div class="input-box">
+                <i class="ph"></i>
+                <input type="text" name="input" id="input" class="gentitle inpu-dialog" placeholder="Type input placeholder" data-lang-placeholder="input_placeholder">
+            </div>
+            </div>
+
+            <div class="inputs-buttons">
+            <button class="cancel-button" data-lang="input_cancel"><i class="ph ph-x"></i> Cancel</button>
+            <button class="confirm-button" data-lang="input_confirm"><i class="ph ph-check"></i> Confirm</button>
+            </div>
+        </div>
+        </div>
+    
+        <div class="drawtext">
+            <p class="draw-maintext"></p>
+        </div>
+    </div>
+    <script src="lang.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
